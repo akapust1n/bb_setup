@@ -1,0 +1,368 @@
+.pc-list {
+  container-type: inline-size;
+  --pc-live: color-mix(in srgb, #1479ff 88%, var(--pc-ink));
+  --pc-ink: var(--sidebar-foreground, var(--foreground));
+  --pc-amber: #ed951c;
+  --pc-question: color-mix(in srgb, var(--pc-amber) 38%, var(--pc-ink));
+  --pc-muted: color-mix(in srgb, var(--pc-ink) 68%, var(--sidebar));
+  --pc-hover: color-mix(in srgb, var(--pc-ink) 6%, transparent);
+  --pc-item: 33px;
+  --pc-project: 35px;
+  --pc-hue: #2777df;
+  color: var(--pc-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 7px 10px 16px;
+  min-width: 0;
+  user-select: none;
+}
+.pc-list[data-compact] {
+  --pc-item: 40px;
+  --pc-project: 42px;
+}
+.pc-list [data-color="green"] {
+  --pc-hue: #069563;
+}
+.pc-list [data-color="orange"] {
+  --pc-hue: #e18312;
+}
+.pc-list [data-color="violet"] {
+  --pc-hue: #9253df;
+}
+.pc-list [data-color="cyan"] {
+  --pc-hue: #009bb8;
+}
+.pc-list [data-color="rose"] {
+  --pc-hue: #de506e;
+}
+.pc-list [data-color="indigo"] {
+  --pc-hue: #7652d8;
+}
+.pc-list [data-color="blue"] {
+  --pc-hue: #2777df;
+}
+.pc-list [data-color] {
+  --pc-color: color-mix(in srgb, var(--pc-hue) 85%, var(--pc-ink));
+  --pc-tone: color-mix(in srgb, var(--pc-hue) 14%, var(--sidebar));
+}
+.pc-list section + section {
+  margin-top: 13px;
+}
+.pc-list :is(button, a) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: left;
+  -webkit-app-region: no-drag;
+}
+.pc-list :is(button, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.pc-heading,
+.pc-project-line,
+.pc-chat {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+  border-radius: 7px;
+}
+.pc-list .pc-heading {
+  justify-content: space-between;
+  height: 32px;
+}
+.pc-list .pc-heading button,
+.pc-list .pc-expand,
+.pc-empty {
+  padding: 5px 9px;
+  gap: 4px;
+  color: var(--pc-muted, var(--muted-foreground));
+  font-size: 12px;
+}
+.pc-heading button:first-child {
+  font-weight: 550;
+}
+.pc-list .pc-heading .pc-more {
+  font-size: 11.75px;
+  font-weight: 400;
+}
+.pc-list .pc-chevron {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--pc-muted);
+}
+.pc-list [aria-expanded="true"] > .pc-chevron {
+  transform: rotate(90deg);
+}
+.pc-list .pc-project-tag {
+  flex: none;
+  max-width: 28%;
+  border-radius: 5px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 550;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--pc-hue) 56%, var(--pc-ink));
+  background-color: color-mix(in srgb, var(--pc-hue) 13%, var(--sidebar));
+}
+.pc-list .pc-link,
+.pc-list .pc-folder {
+  flex: 1;
+  height: var(--pc-item);
+  padding: 0 9px;
+  color: inherit;
+  letter-spacing: -0.008em;
+}
+.pc-title,
+.pc-project-tag {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pc-title {
+  flex: 1;
+}
+.pc-chat[data-unread] .pc-title {
+  font-weight: 550;
+}
+.pc-list kbd {
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--pc-muted);
+  max-width: 27%;
+}
+.pc-list .pc-folder {
+  padding: 0 4px 0 6px;
+  height: var(--pc-project);
+  font-weight: 500;
+  gap: 6px;
+}
+.pc-folder .pc-folder-icon {
+  width: 17px;
+  height: 17px;
+  margin-right: 2px;
+  flex: none;
+  color: var(--pc-color);
+  fill: color-mix(in srgb, var(--pc-hue) 18%, transparent);
+}
+.pc-list .pc-actions,
+.pc-list .pc-plus {
+  flex: none;
+  width: calc(var(--pc-item) - 2px);
+  height: calc(var(--pc-item) - 4px);
+  margin-right: 2px;
+  justify-content: center;
+  color: var(--pc-muted);
+  border-radius: 6px;
+}
+.pc-plus svg,
+.pc-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.pc-list .pc-actions {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pc-chat:is(:hover, :focus-within, :has([data-state="open"])) .pc-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.pc-chat:is(:hover, :focus-within, :has([data-state="open"])) :is(.pc-age, kbd) {
+  visibility: hidden;
+}
+.pc-list .pc-actions {
+  width: 30px;
+  margin-right: 6px;
+}
+.pc-list .pc-children {
+  margin: 1px 0 4px 12px;
+  border-left: 1px solid color-mix(in srgb, var(--pc-hue) 35%, transparent);
+  padding-left: 9px;
+}
+.pc-children .pc-link {
+  height: calc(var(--pc-item) - 2px);
+  font-size: 13px;
+}
+.pc-list .pc-expand {
+  width: 100%;
+  min-height: 28px;
+}
+.pc-heading button:hover,
+.pc-list .pc-expand:hover,
+.pc-chat:hover,
+.pc-project-line:hover,
+.pc-chat:has([data-state="open"]) {
+  background-color: var(--pc-hover);
+}
+.pc-list :is(.pc-chat, .pc-project-line)[data-selected] {
+  background-color: var(--pc-tone, var(--sidebar-accent));
+  font-weight: 500;
+}
+.pc-chat[data-selected] .pc-project-tag {
+  background-color: color-mix(in srgb, var(--pc-hue) 22%, var(--sidebar));
+  color: color-mix(in srgb, var(--pc-hue) 46%, var(--pc-ink));
+}
+.pc-list :is(.pc-plus, .pc-actions):hover,
+.pc-list .pc-actions[data-state="open"] {
+  background: color-mix(in srgb, var(--pc-hue) 15%, transparent);
+  color: var(--pc-color);
+}
+.pc-empty {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-list .pc-chevron {
+    transition: transform 0.15s ease;
+  }
+  .pc-list :is(button, .pc-chat, .pc-project-line) {
+    transition:
+      background-color 0.13s,
+      color 0.13s,
+      opacity 0.1s;
+  }
+  .pc-children {
+    animation: pc-reveal 0.14s ease-out;
+  }
+  @keyframes pc-reveal {
+    from {
+      opacity: 0.3;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+.pc-running {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: var(--pc-live);
+}
+.pc-running::before,
+.pc-running::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+.pc-running::before {
+  inset: 0;
+  border: 2px solid currentColor;
+  border-right-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+.pc-running::after {
+  inset: 5px;
+  background-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-running::before {
+    animation: pc-spin 1s linear infinite;
+  }
+  @keyframes pc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+.pc-list .pc-age {
+  text-align: right;
+  font-size: 11.5px;
+  width: 29px;
+  flex: none;
+  white-space: nowrap;
+  color: var(--pc-muted);
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+.pc-age[data-running] {
+  font-weight: 550;
+  color: color-mix(in srgb, var(--pc-live) 76%, var(--pc-ink));
+}
+.pc-list .pc-waiting {
+  margin: 0;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-question);
+}
+.pc-list .pc-chat[data-question] {
+  margin-block: 3px;
+  background: color-mix(in srgb, var(--pc-amber) 11%, var(--sidebar));
+  box-shadow: inset 3px 0 var(--pc-amber);
+}
+.pc-list .pc-chat[data-question]:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--pc-amber) 18%, var(--sidebar));
+}
+.pc-list .pc-chat[data-question][data-selected] {
+  background: color-mix(in srgb, var(--pc-amber) 24%, var(--sidebar));
+}
+.pc-chat[data-question] .pc-link:has(.pc-question-project) {
+  height: calc(var(--pc-item) + 14px);
+}
+.pc-list .pc-preview {
+  flex: none;
+  width: 30px;
+  height: var(--pc-item);
+  justify-content: center;
+  margin-left: 2px;
+}
+.pc-list .pc-preview:hover { background: color-mix(in srgb, var(--pc-amber) 22%, transparent); }
+.pc-list .pc-chat[data-question] .pc-link { padding-left: 0; }
+.pc-list .pc-question-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--pc-question);
+}
+.pc-question-project {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--pc-muted);
+}
+.pc-list .pc-reply {
+  flex: none;
+  padding: 0 7px;
+  min-height: calc(var(--pc-item) - 8px);
+  border-radius: 6px;
+  color: var(--pc-question);
+  background: color-mix(in srgb, var(--pc-amber) 18%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pc-list .pc-reply:hover {
+  background: color-mix(in srgb, var(--pc-amber) 35%, transparent);
+}
+/* Меню чата не должно перекрывать кнопку ответа при наведении. */
+.pc-chat[data-question] .pc-actions {
+  position: static;
+  width: 26px;
+  margin-right: 2px;
+}
+@container (max-width: 260px) {
+  .pc-list .pc-link {
+    gap: 5px;
+    padding-left: 7px;
+  }
+  .pc-list .pc-project-tag {
+    max-width: 30%;
+    padding: 0 4px;
+    font-size: 10.75px;
+  }
+}

@@ -1,0 +1,41 @@
+/* Палитра в духе Claude Desktop: тёплый кремовый фон, терракотовый акцент. */
+:root,
+.light {
+  --canvas: #faf9f5;
+  --ink: #141413;
+  --primary: #c96442;
+  --primary-foreground: #ffffff;
+  --sidebar: #f5f4ed;
+  --muted-foreground: color-mix(in oklch, var(--ink) 70%, var(--canvas));
+  --subtle-foreground: color-mix(in oklch, var(--ink) 58%, var(--canvas));
+  --readback-foreground: color-mix(in oklch, var(--ink) 64%, var(--canvas));
+  --destructive: #b53333;
+  --destructive-text: #9c2b2b;
+  --warning: #c99a2e;
+  --warning-text: #8a6514;
+  --attention: #d97757;
+  --success: #3f8a5f;
+  --diff-added: #3f8a5f;
+  --diff-removed: #b53333;
+  --pr-merged: #7b5ed6;
+  --file-accent: #c96442;
+  --radius: 0.75rem;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", Menlo, monospace;
+}
+.dark {
+  --canvas: #262624;
+  --ink: #f5f4ee;
+  --primary: #d97757;
+  --primary-foreground: #ffffff;
+  --sidebar: #1f1e1d;
+  --destructive: #d65c5c;
+  --destructive-text: #ec8b8b;
+  --warning: #d9a93f;
+  --warning-text: #e8c06a;
+  --attention: #d97757;
+  --success: #6fbf8d;
+  --diff-added: #6fbf8d;
+  --diff-removed: #e07a7a;
+  --file-accent: #e0906f;
+}

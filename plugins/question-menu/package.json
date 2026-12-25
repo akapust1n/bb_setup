@@ -1,0 +1,31 @@
+{
+  "name": "bb-plugin-question-menu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "keywords": ["bb-plugin"],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Question Menu",
+    "description": "Компактные вопросы с выбором ответа, подсказками клавиш и навигацией по вариантам.",
+    "branding": { "icon": "CircleQuestion" },
+    "server": "./server.ts",
+    "app": "./app.ts"
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.0"
+  }
+}

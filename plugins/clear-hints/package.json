@@ -1,0 +1,29 @@
+{
+  "name": "bb-plugin-clear-hints",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "keywords": ["bb-plugin"],
+  "engines": { "bb": ">=0.52", "bbPluginSdk": ">=0.6.255" },
+  "bb": {
+    "name": "Clear Hints",
+    "description": "Объясняет по-русски предупреждения Codex о размере инструкций. Оригинал раскрывается в чате.",
+    "branding": { "icon": "Info" },
+    "server": "./server.ts",
+    "app": "./app.ts",
+    "skills": []
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build": "bb plugin build"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "playwright-core": "1.66.1"
+  }
+}
